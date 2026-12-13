@@ -45,7 +45,7 @@ export default function AutoScroll({ src, alt, href }: { src: string; alt: strin
         <span className="browser-dots" aria-hidden><i /><i /><i /></span>
         <a href={href} target="_blank" rel="noreferrer" className="browser-url mono">mirrordock.pages.dev ↗</a>
       </div>
-      <div className="browser-view" ref={box} tabIndex={0} aria-label={`${alt}. Scroll to see the whole page.`}>
+      <div className="browser-view" data-lenis-prevent ref={box} tabIndex={0} aria-label={`${alt}. Scroll to see the whole page.`}>
         <img src={src} alt={alt} loading="lazy" />
       </div>
     </div>
