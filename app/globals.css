@@ -539,11 +539,5 @@ html.motion .cs-hero-band h1, html.motion .cs-hero-band .kicker, html.motion .cs
 /* press feedback: quick, eased out */
 .btn { transition: transform .16s cubic-bezier(.23, 1, .32, 1), box-shadow .16s cubic-bezier(.23, 1, .32, 1); }
 
-/* desktop: selected-work cards hold still and stack (SiteMotion shrinks the one underneath) */
-@media (min-width: 901px) {
-  .featured { display: block; }
-  .featured > .feat { position: sticky; top: 92px; margin-bottom: 36px; transform-origin: center top; }
-  .featured > .feat:hover { transform: none; }
-}
 /* hero photo leans toward the cursor (HomeMotion) */
 .hero-photo { perspective: 900px; }

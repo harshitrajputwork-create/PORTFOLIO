@@ -14,7 +14,6 @@ gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
 //  - case pages open with their title rising in, then the key facts
 //  - steps in a flow appear in order; chosen/ruled-out verdicts stamp in
 //  - result numbers count up; images settle into place
-//  - on desktop, the selected-work cards hold still and stack as you scroll
 // Everything is skipped for reduced motion, and re-run on each navigation.
 export default function SiteMotion() {
   const path = usePathname();
@@ -89,20 +88,6 @@ export default function SiteMotion() {
       // Images settle in as they arrive.
       gsap.utils.toArray<HTMLElement>(".cs-img, .feature-img").forEach((img) => {
         gsap.from(img, { scale: 0.96, autoAlpha: 0, duration: 0.7, ease, scrollTrigger: { trigger: img, start: "top 88%", once: true } });
-      });
-    });
-
-    // Desktop: selected-work cards hold still and stack; the one underneath
-    // shrinks back a little as the next slides over it.
-    mm.add("(prefers-reduced-motion: no-preference) and (min-width: 901px)", () => {
-      const cards = gsap.utils.toArray<HTMLElement>(".featured > .feat");
-      cards.forEach((card, i) => {
-        const next = cards[i + 1];
-        if (!next) return;
-        gsap.to(card, {
-          scale: 0.95, ease: "none",
-          scrollTrigger: { trigger: next, start: "top bottom", end: "top 96px", scrub: true },
-        });
       });
     });
 
