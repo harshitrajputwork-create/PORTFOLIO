@@ -53,7 +53,7 @@ export default function HireMe({ label = "Work with me", className = "btn bg-yel
       <button type="button" className={className} onClick={open}>
         {label}
       </button>
-      <dialog ref={dialog} className="hire" aria-labelledby="hire-title" onClick={(e) => e.target === dialog.current && close()}>
+      <dialog ref={dialog} className="hire" data-lenis-prevent aria-labelledby="hire-title" onClick={(e) => e.target === dialog.current && close()}>
         <div className="hire-inner">
           <button type="button" className="hire-x" onClick={close} aria-label="Close">×</button>
           {status === "sent" ? (

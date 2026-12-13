@@ -141,7 +141,7 @@ export default function IssuePrototype() {
           <section className="pt-detail">
             <div className="pt-detail-head">
               <span className="pt-muted">{t.id} · from “{t.source}”</span>
-              <h4>{t.title}</h4>
+              <h3>{t.title}</h3>
               <div className="pt-chips">
                 <span className="pt-chip">👤 {t.owner}</span>
                 <span className={`pt-chip ${sevClass(t.severity)}`}>Severity: {t.severity}</span>
@@ -223,7 +223,7 @@ export default function IssuePrototype() {
               <div>
                 <div className="pt-detail-head">
                   <span className="pt-muted">{wo.id} · {wo.region} · {wo.tickets.length} ticket{wo.tickets.length > 1 ? "s" : ""}</span>
-                  <h4>{wo.vendor.name}</h4>
+                  <h3>{wo.vendor.name}</h3>
                   {wos.length > 1 && <div className="pt-wolist">{wos.map((w) => <button key={w.id} className={`pt-chip ${w.id === wo.id ? "on" : ""}`} onClick={() => setOpenWo(w.id)}>{w.id}</button>)}</div>}
                 </div>
                 <ol className="pt-stepper">

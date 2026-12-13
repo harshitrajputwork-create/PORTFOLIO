@@ -3,6 +3,8 @@ import Haptics from "@/components/Haptics";
 import HireMe from "@/components/HireMe";
 import MiroEmbed from "@/components/MiroEmbed";
 import AutoScroll from "@/components/AutoScroll";
+import HomeMotion from "@/components/HomeMotion";
+import ProofStory from "@/components/ProofStory";
 import { profile, proof, featured, moreWork, ownProduct, sideProduct, earlier, sideQuests, journey } from "@/content/data";
 
 const inkLight = (c: string) => (["blue", "purple"].includes(c) ? "ink-light" : "");
@@ -100,17 +102,8 @@ export default function Home() {
         </article>
       </section>
 
-      {/* PROOF */}
-      <section className="wrap proof" aria-label="Proof points">
-        {proof.map((p) => (
-          <a key={p.label} href={p.link} className={`proof-tile bg-${p.color}`}>
-            <span className="proof-val mono">{p.value}</span>
-            <b>{p.label}</b>
-            <span className="proof-ctx">{p.context}</span>
-            <span className="proof-more">How →</span>
-          </a>
-        ))}
-      </section>
+      {/* PROOF: the before -> after moment */}
+      <ProofStory items={proof} />
 
       {/* SELECTED WORK */}
       <section id="work" className="wrap section">
@@ -269,6 +262,7 @@ export default function Home() {
         <a href="#contact" className="mb-cta">Say hi</a>
       </nav>
       <Haptics />
+      <HomeMotion />
     </main>
   );
 }
