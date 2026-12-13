@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
+import SiteMotion from "@/components/SiteMotion";
 
 export const metadata: Metadata = {
   title: "Harshit Rajput · Product, Enterprise SaaS & AI",
@@ -12,10 +13,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        {/* Hide the homepage hero until its load sequence starts (motion only; CSS reveals it after 3s regardless). */}
+        {/* Hide the homepage and case-page heroes until their load sequence starts (motion only; CSS reveals it after 3s regardless). */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `if (matchMedia("(prefers-reduced-motion: no-preference)").matches && location.pathname === "/") document.documentElement.classList.add("motion");`,
+            __html: `if (matchMedia("(prefers-reduced-motion: no-preference)").matches && (location.pathname === "/" || location.pathname.startsWith("/case/"))) document.documentElement.classList.add("motion");`,
           }}
         />
         <link rel="preconnect" href="https://miro.com" />
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         {children}
         <SmoothScroll />
+        <SiteMotion />
       </body>
     </html>
   );

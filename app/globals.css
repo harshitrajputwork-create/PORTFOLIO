@@ -525,7 +525,8 @@ button.pt-chip { cursor: pointer; } .pt-chip.on { background: var(--p-blue-50); 
 .proto-page .pt-body { min-height: 560px; }
 
 /* motion: hero waits for its load sequence (revealed by HomeMotion, or by CSS after 3s as a fallback) */
-html.motion .hero h1, html.motion .hero-id, html.motion .hero .lead, html.motion .hero .cta-row, html.motion .hero-photo { visibility: hidden; animation: motion-fallback 0s 3s forwards; }
+html.motion .hero h1, html.motion .hero-id, html.motion .hero .lead, html.motion .hero .cta-row, html.motion .hero-photo,
+html.motion .cs-hero-band h1, html.motion .cs-hero-band .kicker, html.motion .cs-summary, html.motion .facts, html.motion .tldr { visibility: hidden; animation: motion-fallback 0s 3s forwards; }
 @keyframes motion-fallback { to { visibility: visible; } }
 .hero h1 { font-kerning: normal; }
 
@@ -537,3 +538,12 @@ html.motion .hero h1, html.motion .hero-id, html.motion .hero .lead, html.motion
 
 /* press feedback: quick, eased out */
 .btn { transition: transform .16s cubic-bezier(.23, 1, .32, 1), box-shadow .16s cubic-bezier(.23, 1, .32, 1); }
+
+/* desktop: selected-work cards hold still and stack (SiteMotion shrinks the one underneath) */
+@media (min-width: 901px) {
+  .featured { display: block; }
+  .featured > .feat { position: sticky; top: 92px; margin-bottom: 36px; transform-origin: center top; }
+  .featured > .feat:hover { transform: none; }
+}
+/* hero photo leans toward the cursor (HomeMotion) */
+.hero-photo { perspective: 900px; }

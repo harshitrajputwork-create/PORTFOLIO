@@ -60,6 +60,25 @@ export default function HomeMotion() {
       });
     });
 
+    // Desktop with a mouse: the hero photo leans gently toward the cursor.
+    mm.add("(prefers-reduced-motion: no-preference) and (min-width: 901px) and (pointer: fine)", () => {
+      const hero = document.querySelector<HTMLElement>(".hero");
+      const photo = document.querySelector<HTMLElement>(".hero-photo .photo:not(.photo-back)");
+      if (!hero || !photo) return;
+      gsap.set(photo, { transition: "none" });
+      const rx = gsap.quickTo(photo, "rotationX", { duration: 0.6, ease: "power3.out" });
+      const ry = gsap.quickTo(photo, "rotationY", { duration: 0.6, ease: "power3.out" });
+      const move = (e: PointerEvent) => {
+        const r = hero.getBoundingClientRect();
+        ry(((e.clientX - r.left) / r.width - 0.5) * 14);
+        rx(-((e.clientY - r.top) / r.height - 0.5) * 10);
+      };
+      const leave = () => { rx(0); ry(0); };
+      hero.addEventListener("pointermove", move);
+      hero.addEventListener("pointerleave", leave);
+      return () => { hero.removeEventListener("pointermove", move); hero.removeEventListener("pointerleave", leave); };
+    });
+
     mm.add("(prefers-reduced-motion: reduce)", () => {
       root.classList.remove("motion");
     });
